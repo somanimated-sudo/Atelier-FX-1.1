@@ -28,16 +28,19 @@ jobs:
         with:
           node-version: 22
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --legacy-peer-deps --no-audit --no-fund
-          else
-            npm install --legacy-peer-deps --no-audit --no-fund
-          fi
+        run: bun install
 
       - name: Build production bundle
-        run: npm run build
+        run: bun run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          ls -la dist dist/assets
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
