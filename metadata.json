@@ -1,0 +1,8 @@
+{
+  "name": "Atelier FX — 2D Particle & Sprite Sheet Studio",
+  "description": "Generate customizable 2D FX elements including dust, explosions, fire, water splashes, and smoke with real-time particle physics and exportable transparent sprite sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
